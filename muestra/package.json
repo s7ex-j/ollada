@@ -1,0 +1,14 @@
+{
+  "name": "ollada-muestra",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "~5.9",
+    "vitest": "^5.1.2"
+  }
+}
