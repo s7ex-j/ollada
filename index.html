@@ -25,11 +25,19 @@
 html { background:var(--papel); -webkit-text-size-adjust:100% }
 body { color:var(--tinta); font:500 1.125rem/1.5 Jakarta,system-ui,sans-serif }
 h1,h2,h3 { font-family:Sansita,"Cooper Black",Georgia,serif; font-weight:900; line-height:.96; letter-spacing:-.012em; text-wrap:balance }
-h1 { font-size:clamp(3.1rem,min(5.9vw,13svh),7.5rem) } h2 { font-size:clamp(2.6rem,min(5.6vw,13svh),6.5rem) }
+h1 { font-size:clamp(3.1rem,min(4.6vw,11svh),6.4rem) } h2 { font-size:clamp(2.6rem,min(5.6vw,13svh),6.5rem) }
 p { text-wrap:pretty; max-width:40ch } img { display:block; max-width:100%; height:auto }
 a { color:inherit } :focus-visible { outline:3px solid currentColor; outline-offset:4px }
 .boton { display:inline-flex; align-items:center; min-height:3.5rem; padding:.5rem 1.75rem; border:0; border-radius:.9rem; background:var(--tinta); color:#fff; font:700 1.125rem/1.2 Jakarta,sans-serif; text-decoration:none; cursor:pointer }
 .boton:hover { background:#3a363f } .boton:focus-visible,.corte:focus-visible { outline-color:var(--tinta) }
+
+.fija { position:fixed; inset:0 0 auto; z-index:5; display:flex; align-items:center; gap:clamp(1rem,2.5vw,2.25rem); padding:.6rem var(--lado); background:#fff; box-shadow:0 1px 0 var(--linea); transform:translateY(-101%); visibility:hidden; transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s }
+.fija.puesta { transform:none; visibility:visible; transition-delay:0s }
+.fija b { font:900 1.5rem/1 Sansita,serif } .fija a { text-decoration:none } .fija>a:first-child { display:inline-flex; align-items:center; min-height:2.75rem; margin-right:auto }
+.fija nav { display:flex; gap:clamp(.9rem,2vw,1.75rem) } .fija nav a { display:inline-flex; align-items:center; min-height:2.75rem; font-weight:600; font-size:1rem; border-bottom:3px solid transparent; border-top:3px solid transparent } .fija nav a:hover,.fija nav a[aria-current] { border-bottom-color:var(--ruta) }
+.fija .boton { min-height:2.75rem; padding:.3rem 1.1rem; font-size:1rem; border-radius:.7rem }
+.fija .corto { display:none }
+[id] { scroll-margin-top:3.5rem } #inicio,#probar,#cocina { scroll-margin-top:0 }
 
 .cine { position:relative; background:var(--ruta) }
 .sala { position:sticky; top:0; height:100svh; overflow:hidden; background:var(--ruta) url(pagina/mercado/h/000.webp) 35% 50%/cover no-repeat }
@@ -37,9 +45,9 @@ a { color:inherit } :focus-visible { outline:3px solid currentColor; outline-off
 .con-pelicula .sala { background:var(--ruta) } .con-pelicula canvas { opacity:1 }
 .velo { position:absolute; inset:0; opacity:0; background:linear-gradient(90deg,rgb(242 104 53/.98) 20%,rgb(242 104 53/.72) 38%,rgb(242 104 53/0) 58%) }
 .guion { margin-top:-100svh; position:relative }
-.guion section { height:190svh; padding:0 var(--lado) } .guion section:last-child { height:150svh }
+.guion section { height:190svh; padding:0 var(--lado) } .guion section:last-child { height:150svh } .guion section:nth-child(3) { margin-bottom:90svh }
 .texto { position:sticky; top:0; height:100svh; padding:clamp(1.5rem,6svh,4rem) 0; display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start; gap:1.25rem }
-.texto h1 { max-width:5.4em } .texto h2 { max-width:6em } .texto p { max-width:27ch; font-size:1.25rem }
+.texto h1 { max-width:7.4em } .texto h2 { max-width:6em } .texto p { max-width:27ch; font-size:1.25rem }
 .texto .nombre { position:absolute; top:clamp(1rem,3svh,2rem); left:0; right:0; max-width:none; display:flex; justify-content:space-between; align-items:center; font-size:1.125rem }
 .nombre b { font:900 1.75rem/1 Sansita,serif } .nombre a { min-height:2.75rem; display:inline-flex; align-items:center; font-weight:700 }
 
@@ -53,21 +61,23 @@ a { color:inherit } :focus-visible { outline:3px solid currentColor; outline-off
 .cocina header p { max-width:44ch; margin-top:1.25rem }
 .cambio { display:flex; padding:.35rem; border-radius:1.1rem; background:var(--toldo-hondo) }
 .cambio button { min-height:3rem; padding:0 1.35rem; border:0; border-radius:.8rem; background:none; color:#fff; font:700 1.0625rem/1 Jakarta,sans-serif; cursor:pointer; white-space:nowrap } .cambio button:focus-visible { outline-color:#fff } .cambio button[aria-pressed=true] { background:var(--letrero); color:var(--tinta) }
-.barra { position:relative; min-height:31rem }
+.barra { position:relative; display:grid } .barra>* { grid-area:1/1; min-width:0 }
 .barra ul { list-style:none; padding:0 }
-.papeles { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:1.1rem; align-items:start; border-top:.8rem solid #b9c0c4; border-radius:.3rem }
-.papel { min-width:0; background:#fff; color:var(--tinta); padding:1.35rem 1rem 1.6rem; margin-top:-.3rem; min-height:18rem; box-shadow:0 .9rem 1.4rem -.5rem rgb(0 0 0/.4); transform:rotate(var(--g)); transform-origin:50% 0;
-  clip-path:polygon(0 0,100% 0,100% calc(100% - .5rem),95% 100%,90% calc(100% - .5rem),85% 100%,80% calc(100% - .5rem),75% 100%,70% calc(100% - .5rem),65% 100%,60% calc(100% - .5rem),55% 100%,50% calc(100% - .5rem),45% 100%,40% calc(100% - .5rem),35% 100%,30% calc(100% - .5rem),25% 100%,20% calc(100% - .5rem),15% 100%,10% calc(100% - .5rem),5% 100%,0 calc(100% - .5rem)) }
+.papeles,.tandas { transition:opacity .28s ease-out,visibility 0s } .barra .fuera { opacity:0; visibility:hidden; pointer-events:none; transition:opacity .16s ease-out,visibility 0s .16s }
+.vuelo { position:absolute; inset:0; pointer-events:none; z-index:2 } .vuelo .linea { position:absolute; margin:0!important; will-change:transform } .vuelo .linea,.papeles .linea,.tandas .linea { list-style:none } .espera { opacity:0 }
+.papeles { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:1.1rem; align-content:start; align-items:start; border-top:.8rem solid #b9c0c4; border-radius:.3rem }
+.papel { position:relative; min-width:0; color:var(--tinta); padding:1.5rem 1rem 1.8rem; margin-top:-.3rem; min-height:21rem; transform:rotate(var(--g)); transform-origin:50% 0; isolation:isolate; filter:drop-shadow(0 .7rem .6rem rgb(0 0 0/.28)) }
+.papel::before { content:""; position:absolute; inset:0; z-index:-1; background:#fff; clip-path:polygon(0 0,100% 0,100% calc(100% - .5rem),95% 100%,90% calc(100% - .5rem),85% 100%,80% calc(100% - .5rem),75% 100%,70% calc(100% - .5rem),65% 100%,60% calc(100% - .5rem),55% 100%,50% calc(100% - .5rem),45% 100%,40% calc(100% - .5rem),35% 100%,30% calc(100% - .5rem),25% 100%,20% calc(100% - .5rem),15% 100%,10% calc(100% - .5rem),5% 100%,0 calc(100% - .5rem)) }
 .papel h3 { font-size:2rem } .papel>p { color:var(--gris); font-size:1rem; line-height:1.3; min-height:2.6em; margin:.35rem 0 1rem }
 .linea { display:flex; gap:.55rem; align-items:baseline; padding:.6rem .7rem; border-radius:.6rem; font-weight:700; font-size:1rem; line-height:1.25; color:var(--tinta); background:var(--c) } .linea+.linea { margin-top:.5rem }
 .linea .de { display:none } .linea em { display:block; font-style:normal; font-weight:500 }
 .lomo { --c:#ffc9b8 } .aji { --c:#ffe08a } .arroz { --c:#ffd0a0 } .tallarin { --c:#c9e8ae }
-.tandas { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem } .tandas[hidden],.papeles[hidden] { display:none }
-.tanda { position:relative; background:#fff; color:var(--tinta); border-radius:1.4rem; padding:.6rem .6rem 1rem; min-height:31rem }
+.tandas { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem } .tandas[hidden] { display:none }
+.tanda { position:relative; background:#fff; color:var(--tinta); border-radius:1.4rem; padding:.6rem .6rem 1rem }
 .tanda img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:.9rem }
 .tanda .n { position:absolute; right:1.1rem; top:1.1rem; min-width:4.5rem; height:4.5rem; display:grid; place-items:center; border-radius:50%; background:var(--letrero); font:900 3rem/1 Sansita,serif }
 .tanda h3 { font-size:1.75rem; padding:1rem .5rem .8rem; min-height:3.1em; display:flex; align-items:center }
-.tandas .linea .plato { display:none } .tandas .linea .de { display:inline }
+.tandas .linea .plato,.tandas-v .plato { display:none } .tandas .linea .de,.tandas-v .de { display:inline }
 
 .senal { background:var(--letrero); display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:clamp(2rem,6vw,6rem); padding:0 var(--lado); overflow:hidden }
 .senal>div:first-child { padding:clamp(4rem,14svh,9rem) 0; display:grid; gap:1.5rem; align-content:center; justify-items:start } .senal h2 { font-size:clamp(3rem,min(7.4vw,17svh),9rem) }
@@ -75,12 +85,18 @@ a { color:inherit } :focus-visible { outline:3px solid currentColor; outline-off
 .corte i { flex:none; width:4.5rem; height:2.5rem; border-radius:99px; background:#2fae62; position:relative; transition:background .2s } .corte i::after { content:""; position:absolute; inset:.3rem auto .3rem .3rem; width:1.9rem; border-radius:50%; background:#fff; transform:translateX(2rem); transition:transform .25s cubic-bezier(.3,1.3,.5,1) }
 .corte[aria-checked=false] i { background:#7a7580 } .corte[aria-checked=false] i::after { transform:none }
 .celu { align-self:end; justify-self:center; position:relative; width:min(100%,25rem); aspect-ratio:640/1300; max-height:min(44rem,88svh); margin-top:clamp(3rem,9svh,6rem); border:.7rem solid var(--tinta); border-bottom:0; border-radius:3rem 3rem 0 0; overflow:hidden; background:#f4f2ee; box-shadow:0 0 5rem rgb(90 55 0/.35) }
-.celu img { position:absolute; inset:0 0 auto; width:100%; height:auto } .celu img+img { opacity:0; transition:opacity .15s } .sin .celu img+img { opacity:1 }
+.celu img { position:absolute; inset:0 0 auto; width:100%; height:auto } .celu img { transition:opacity .22s ease-out } .celu img+img { opacity:0 } .sin .celu img+img { opacity:1 }
+.pase { position:absolute; inset:auto .8rem 1rem; padding:1rem 1.1rem; border-radius:1rem; background:#fff; box-shadow:0 1rem 2.5rem rgb(28 26 31/.35); display:flex; justify-content:space-between; align-items:center; gap:.75rem; font-size:1rem; line-height:1.3; opacity:0; transform:translateY(130%); transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .2s } .pase b { display:block } .pase i { font-style:normal; font-weight:700; padding:.4rem .7rem; border-radius:.5rem; background:#ffe08a; white-space:nowrap }
+.sin .pase { opacity:1; transform:none } .volvio .pase { animation:enviar 1.5s both } .volvio .pase i { background:#c9e8ae }
+@keyframes enviar { 0%,45% { transform:none; opacity:1; animation-timing-function:cubic-bezier(.6,0,.8,.4) } 100% { transform:translateY(-34rem); opacity:0 } }
 
-.dia { padding:clamp(5rem,15svh,9rem) var(--lado); display:grid; gap:clamp(2.5rem,7svh,5rem) } .dia h2 { max-width:9em }
-.horas { list-style:none; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.5rem clamp(1.25rem,3vw,3rem) }
-.horas p { max-width:36ch } .horas h3 { font-size:2.75rem; margin-bottom:.6rem } .horas time,.horas .cuando { display:block; color:#b4430a; font-weight:700; margin-bottom:.35rem }
-.horas .grande { grid-column:1/-1; display:grid; grid-template-columns:minmax(0,3fr) minmax(0,9fr); gap:clamp(1.5rem,3vw,3rem); align-items:end } .grande img { width:100%; height:auto; border-radius:1.2rem; box-shadow:0 2.5rem 4rem -2rem rgb(28 26 31/.45),0 0 0 1px var(--linea) }
+.dia { padding:clamp(5rem,15svh,9rem) var(--lado) clamp(3rem,8svh,5rem); display:grid; gap:clamp(2.5rem,7svh,5rem) } .dia h2 { max-width:9em }
+.horas { list-style:none; padding:0; display:grid; gap:clamp(1rem,4svh,2rem) }
+/* Hojas que se apilan al bajar: lo hace el navegador con sticky, sin JavaScript. */
+.horas li { position:sticky; top:calc(4.75rem + var(--i)*.7rem); height:min(calc(100svh - 9.5rem),44rem); overflow:hidden; border-radius:1.6rem; background:var(--c); display:grid; grid-template-columns:minmax(0,4fr) minmax(0,8fr); gap:clamp(1.5rem,3vw,3rem); padding:clamp(1.5rem,3.5vw,3.25rem) 0 0 clamp(1.5rem,3.5vw,3.25rem); box-shadow:0 -.5rem 1.5rem -.75rem rgb(28 26 31/.28) }
+.horas h3 { font-size:clamp(2.4rem,4vw,4rem); margin-bottom:1rem } .horas p { max-width:30ch; font-size:1.1875rem } .cuando { display:block; font-weight:700; margin-bottom:.6rem }
+.foto { min-height:0; border-radius:1.1rem 0 0 0; overflow:hidden; box-shadow:0 0 0 1px rgb(28 26 31/.1),0 1.5rem 3rem -1rem rgb(28 26 31/.4) } .foto img { width:100%; height:100%; object-fit:cover; object-position:0 0 }
+.foto.tel { justify-self:center; width:min(23rem,86%); border:.6rem solid var(--tinta); border-bottom:0; border-radius:2.4rem 2.4rem 0 0; background:#f4f2ee }
 
 .prueba { background:#efeef1; padding:clamp(4rem,14svh,8rem) var(--lado); display:grid; gap:clamp(2rem,6svh,4rem) } .prueba h2 { max-width:9.5em; margin-bottom:1.25rem }
 .barras { display:grid; gap:clamp(1.5rem,4svh,2.5rem) } .barras div { display:grid; gap:.5rem }
@@ -94,7 +110,7 @@ a { color:inherit } :focus-visible { outline:3px solid currentColor; outline-off
 .aviso { background:#fff; border-radius:.9rem; padding:1.1rem 1.25rem; display:grid; gap:.8rem; justify-items:start; width:min(100%,32rem) } .aviso[hidden] { display:none } .tablon .aviso p { font-size:1.0625rem } .aviso button { min-height:2.75rem; padding:0 1rem; border:2px solid var(--tinta); border-radius:.6rem; background:none; font:700 1rem Jakarta,sans-serif; color:inherit; cursor:pointer }
 footer { background:var(--tinta); color:#fff; padding:2.5rem var(--lado); display:flex; flex-wrap:wrap; gap:1rem 3rem; justify-content:space-between; font-size:1rem } footer p { max-width:62ch } footer a { display:inline-flex; align-items:center; min-height:2.75rem; min-width:2.75rem }
 
-@media (max-width:1100px) { .papeles { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem 1.1rem } .barra { min-height:39rem } .tandas { grid-template-columns:repeat(2,minmax(0,1fr)) } .tanda { min-height:0 } .tanda img { aspect-ratio:2/1 } .tanda h3 { min-height:0 } .horas .grande { grid-template-columns:minmax(0,1fr) } }
+@media (max-width:1100px) { .papeles { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem 1.1rem } .tandas { grid-template-columns:repeat(2,minmax(0,1fr)) } .tanda { min-height:0 } .tanda img { aspect-ratio:2/1 } .tanda h3 { min-height:0 } }
 @media (max-aspect-ratio:1/1) {
   .sala { background-image:url(pagina/mercado/v/000.webp); background-position:50% 30% } h1 { font-size:clamp(2.6rem,min(11.6vw,6.2svh),6rem) } .texto { gap:.75rem; padding-bottom:3svh } .texto h1,.texto h2 { max-width:none } .texto p { font-size:1.0625rem; max-width:38ch }
   .velo { background:linear-gradient(rgb(242 104 53/0) 40%,rgb(242 104 53/.97) 62%) }
@@ -102,13 +118,24 @@ footer { background:var(--tinta); color:#fff; padding:2.5rem var(--lado); displa
 @media (max-aspect-ratio:1/1) and (max-height:720px) { h1 { font-size:2.15rem } .texto h2 { font-size:2.2rem } .texto { gap:.5rem } .texto p { font-size:1rem; line-height:1.4 } .texto .boton { min-height:3rem } }
 @media (max-width:760px) {
   .cocina header { grid-template-columns:minmax(0,1fr) } .cambio { justify-self:stretch } .cambio button { flex:1; padding:0 .5rem }
-  .papeles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem .75rem } .papel { padding:1.1rem .7rem 1.4rem; min-height:14.5rem } .linea { padding:.5rem .55rem; font-size:.9375rem } .tandas { gap:.75rem } .tanda img { aspect-ratio:1/1 } .grande img { height:26rem; object-fit:cover; object-position:16% 0 } .tanda { padding:.4rem .4rem .7rem; border-radius:1.1rem } .tanda h3 { font-size:1.35rem; padding:.7rem .35rem; min-height:3.3em } .tanda .n { min-width:3.4rem; height:3.4rem; font-size:2.2rem; right:.8rem; top:.8rem } .barra { min-height:50rem }
-  .senal,.aclara { grid-template-columns:minmax(0,1fr) } .senal>div:first-child { padding-bottom:0 } .celu { margin-top:.5rem; max-height:32rem; width:min(100%,20rem) } .horas { grid-template-columns:minmax(0,1fr) } .barras i { width:calc(var(--m)*.62%) }
+  .papeles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem .75rem } .papel { padding:1.1rem .7rem 1.4rem; min-height:14.5rem } .linea { padding:.5rem .55rem; font-size:.9375rem } .tandas { gap:.75rem } .tanda img { aspect-ratio:1/1 } .tanda { padding:.4rem .4rem .7rem; border-radius:1.1rem } .tanda h3 { font-size:1.35rem; padding:.7rem .35rem; min-height:3.3em } .tanda .n { min-width:3.4rem; height:3.4rem; font-size:2.2rem; right:.8rem; top:.8rem }
+  .senal,.aclara { grid-template-columns:minmax(0,1fr) } .senal>div:first-child { padding-bottom:0 } .celu { margin-top:.5rem; max-height:32rem; width:min(100%,20rem) } .barras i { width:calc(var(--m)*.62%) }
+}
+@media (max-width:900px) { .fija nav { display:none }
+  .horas li { top:calc(4.25rem + var(--i)*.45rem); grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); height:min(calc(100svh - 7.5rem),44rem); padding:1.5rem 0 0 1.4rem; border-radius:1.3rem } .horas li>div:first-child { padding-right:1.4rem } .horas h3 { font-size:2.4rem; margin-bottom:.6rem } .horas p { font-size:1.0625rem; max-width:36ch } .foto img { object-position:14% 0 } .foto.tel { margin-right:1.4rem } .foto.tel img { object-position:0 0 } }
+@media (max-width:560px) { .fija .largo { display:none } .fija .corto { display:inline } }
+@media (max-height:560px) { .horas li { position:relative; top:0; height:auto } .foto { height:20rem } }
+/* Entradas: una vez, solo si hay JavaScript y se permite el movimiento. */
+@media (prefers-reduced-motion:no-preference) {
+  .anima .ve-luego { opacity:0; transform:translateY(1.75rem) } .anima .ve-luego.ya { opacity:1; transform:none; transition:opacity .5s ease-out,transform .7s cubic-bezier(.2,.8,.2,1) }
+  .anima .barras i { clip-path:inset(0 100% 0 0) } .anima .barras.ya i { clip-path:inset(0); transition:clip-path calc(var(--m)*14ms) cubic-bezier(.3,.6,.3,1) }
+  .papeles.ya .papel { animation:mecer 1.5s ease-out both } .papel:nth-child(even) { animation-direction:normal }
+  @keyframes mecer { 0% { rotate:3.2deg } 28% { rotate:-2.1deg } 55% { rotate:1.1deg } 78% { rotate:-.45deg } 100% { rotate:0deg } }
 }
 @media (max-width:480px) { .nombre a { display:none } }
 @media (max-width:380px) { .tablon .boton { padding-inline:1.1rem; font-size:1.0625rem } }
 @media (max-aspect-ratio:1/1) and (max-height:660px) { h1 { font-size:2rem } .texto h1+p { font-size:.9375rem; line-height:1.35 } .texto .boton { min-height:2.75rem } }
-@media (min-aspect-ratio:1/1) and (max-height:760px) { h1 { font-size:min(5.9vw,9.6svh) } }
+@media (min-aspect-ratio:1/1) and (max-aspect-ratio:3/2) { .texto h1 { max-width:5.4em } }
 /* Celular echado: el texto cabe en su lado y no pisa los puestos. */
 @media (min-aspect-ratio:1/1) and (max-height:600px) {
   .texto { gap:.6rem; padding:1rem 0 } .texto h1,.texto h2 { font-size:min(2rem,9svh); max-width:36vw } .texto p { font-size:min(1rem,4.3svh); line-height:1.35; max-width:34vw }
@@ -118,7 +145,10 @@ footer { background:var(--tinta); color:#fff; padding:2.5rem var(--lado); displa
 </style>
 </head>
 <body>
-<main>
+<header class="fija" id="fija"><a href="#inicio" aria-label="Ollada, ir al inicio"><b>Ollada</b></a>
+  <nav aria-label="Secciones"><a href="#cocina">Cocina</a><a href="#senal">Sin internet</a><a href="#dia">Un día</a><a href="#prueba">La prueba</a></nav>
+  <a class="boton" href="#probar"><span class="largo">Probarla en mi restaurante</span><span class="corto">Quiero probarla</span></a></header>
+<main id="inicio">
 <div class="cine">
   <div class="sala" aria-hidden="true"><canvas id="pelicula" aria-hidden="true"></canvas><div class="velo" id="velo"></div></div>
   <div class="guion">
@@ -170,21 +200,21 @@ footer { background:var(--tinta); color:#fff; padding:2.5rem var(--lado); displa
     <p>Queda guardado en el celular del mozo y se envía solo cuando vuelve la señal, sin repetirse.</p>
     <button class="corte" type="button" role="switch" aria-checked="true" id="corte"><i></i><span>Internet del mercado</span></button>
     <p id="estado" aria-live="polite">Hay señal: los pedidos entran a la cocina al momento.</p></div>
-  <div class="celu"><img src="pagina/pedir-celular.webp" width="640" height="1385" loading="lazy" alt="Pantalla del mozo para tomar un pedido, con fotos de los platos"><img src="pagina/sin-senal-celular.webp" width="640" height="1385" loading="lazy" alt=""></div>
+  <div class="celu"><img src="pagina/pedir-celular.webp" width="640" height="1385" loading="lazy" alt="Pantalla del mozo para tomar un pedido, con fotos de los platos"><img src="pagina/sin-senal-celular.webp" width="640" height="1385" loading="lazy" alt=""><div class="pase" aria-hidden="true"><span><b>#18, la señora de las frutas</b>2 arroz con pollo</span><i id="pase">En cola</i></div></div>
 </section>
 
-<section class="dia">
+<section class="dia" id="dia">
   <h2>Empieza la noche anterior y termina con la caja cuadrada</h2>
   <ol class="horas">
-    <li><span class="cuando">La noche anterior</span><h3>Compras</h3><p>Calcula para cuántos menús alcanza lo que hay y arma la lista de lo que falta.</p></li>
-    <li><span class="cuando">Por la mañana</span><h3>Menú del día</h3><p>Pones platos, precios y porciones. Se descuentan solas con cada venta.</p></li>
-    <li class="grande"><div><span class="cuando">Al mediodía</span><h3>Todo en un tablero</h3><p>Qué entró, qué está en el fuego, qué ya puede salir y cuánto lleva esperando cada uno.</p></div><img src="pagina/tablero.webp" width="1440" height="900" loading="lazy" alt="Tablero de Ollada con pedidos nuevos, en cocina, listos y en camino"></li>
-    <li><span class="cuando">Todo el día</span><h3>Carta en línea</h3><p>Tus clientes piden desde un enlace, sin crear una cuenta, y marcan su puesto.</p></li>
-    <li><span class="cuando">Al cerrar</span><h3>Caja y ventas</h3><p>Cuánto vendiste, qué falta cobrar y qué platos se pidieron más.</p></li>
+    <li style="--i:0;--c:#ffe08a"><div><span class="cuando">La noche anterior</span><h3>Compras</h3><p>Calcula para cuántos menús alcanza lo que hay y arma la lista de lo que falta.</p></div><div class="foto"><img src="pagina/dia-compras.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Estimación de compras: alcanza para 11 menús de los 48 planeados, con la lista de lo que falta"></div></li>
+    <li style="--i:1;--c:#c9e8ae"><div><span class="cuando">Por la mañana</span><h3>Menú del día</h3><p>Pones platos, precios y porciones. Se descuentan solas con cada venta.</p></div><div class="foto"><img src="pagina/dia-menu.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Menú del día con entradas y segundos, porciones y precios"></div></li>
+    <li style="--i:2;--c:#ffc9b8"><div><span class="cuando">Al mediodía</span><h3>Todo en un tablero</h3><p>Qué entró, qué está en el fuego, qué ya puede salir y cuánto lleva esperando cada uno.</p></div><div class="foto"><img src="pagina/dia-tablero.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Tablero con pedidos nuevos, en cocina, listos y en camino"></div></li>
+    <li style="--i:3;--c:#d9d3e6"><div><span class="cuando">Todo el día</span><h3>Carta en línea</h3><p>Tus clientes piden desde un enlace, sin crear una cuenta, y marcan su puesto.</p></div><div class="foto tel"><img src="pagina/dia-carta.webp" width="640" height="1385" loading="lazy" decoding="async" alt="Carta en línea en un celular, con fotos y precios"></div></li>
+    <li style="--i:4;--c:#ffd0a0"><div><span class="cuando">Al cerrar</span><h3>Caja y ventas</h3><p>Cuánto vendiste, qué falta cobrar y qué platos se pidieron más.</p></div><div class="foto"><img src="pagina/dia-caja.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Caja del día: cobrado, por cobrar, y montos por Yape y efectivo"></div></li>
   </ol>
 </section>
 
-<section class="prueba">
+<section class="prueba" id="prueba">
   <div><h2>La hice pasar por 40 mediodías llenos</h2><p>Espera promedio, desde que piden hasta que reciben el almuerzo:</p></div>
   <dl class="barras">
     <div style="--m:91"><dt>Cocinando pedido por pedido</dt><dd><i></i><span>91 <small>min</small></span></dd></div>
@@ -210,23 +240,103 @@ footer { background:var(--tinta); color:#fff; padding:2.5rem var(--lado); displa
 const CONTACTO = { whatsapp: '' };
 const MENSAJE = 'Hola, tengo un restaurante en un mercado y quiero probar Ollada.';
 /**
- * Película: una secuencia de imágenes que avanza con el scroll. No usa WebGL ni tarjeta gráfica.
+ * Película: una secuencia que avanza con el scroll. No usa WebGL.
  *
  * Cada sección lleva data-de y data-a: el tramo de película (0 a 1) que pasa mientras se lee.
- * Entre una sección y la siguiente la película recorre sola lo que falta.
+ * Entre una sección y la siguiente la película recorre sola lo que falta; si hay un hueco entre ellas, viaja más despacio.
  *
- * tomas: [{ carpeta, total, foco: [x, y], si: 'consulta de medios' }]; gana la primera que cumpla.
- * Los cuadros se bajan de lo grueso a lo fino. Al abrir llega solo la cuarta parte, que ya permite recorrerla;
- * el resto se pide cuando la persona empieza a bajar, y se detiene si ya pasó de largo.
- * Se guardan como blob para que se descompriman fuera del hilo principal y el scroll no se trabe.
- * En memoria solo quedan descomprimidos los cercanos; todos juntos pesarían cientos de megas.
+ * tomas: [{ video, carpeta, total, foco: [x, y], si: 'consulta de medios' }]; gana la primera que cumpla.
+ * - video: VP9 en IVF, un cuadro completo cada GRUPO. WebCodecs descomprime solo los grupos cercanos.
+ *   Al abrir se lee el comienzo; el resto se pide cuando la persona empieza a bajar.
+ * - carpeta: los mismos momentos en WebP, con menos cuadros, para navegadores sin WebCodecs.
  * Movimiento reducido o ahorro de datos: un cuadro fijo por sección. Si nada carga, queda el fondo de CSS.
  */
+const GRUPO = 12;
+/**
+ * Corre en un Worker, aparte de la página, para que descomprimir no trabe el scroll.
+ * Lee el IVF a medida que llega y entrega cada cuadro ya listo para pintar.
+ */
+function trabajador() {
+  const trozos = [];
+  let resto = new Uint8Array(0), total = 0, tope = 0, lector, decodificador, leyendo = false, fin = false;
+  const fallar = (e) => postMessage({ falla: String(e) });
+  const separar = () => {
+    const d = new DataView(resto.buffer, resto.byteOffset, resto.byteLength);
+    let o = 0;
+    if (!total) { if (resto.length < 32) return; total = d.getUint32(24, true); o = 32; }
+    while (o + 12 <= resto.length) {
+      const largo = d.getUint32(o, true);
+      if (o + 12 + largo > resto.length) break;
+      trozos.push(resto.slice(o + 12, o + 12 + largo)); o += 12 + largo;
+    }
+    resto = resto.subarray(o);
+  };
+  const leer = async () => {
+    if (leyendo || fin) return;
+    leyendo = true;
+    try {
+      while (!fin && trozos.length < tope) {
+        const { done, value } = await lector.read();
+        if (done) { fin = true; break; }
+        const junto = new Uint8Array(resto.length + value.length); junto.set(resto); junto.set(value, resto.length); resto = junto;
+        separar(); postMessage({ total, recibidos: trozos.length });
+      }
+    } catch (e) { fallar(e); }
+    leyendo = false;
+  };
+  const acciones = {
+    async abrir({ ruta, hasta }) {
+      const config = { codec: 'vp09.00.40.08', optimizeForLatency: true };
+      if (!self.VideoDecoder || !(await VideoDecoder.isConfigSupported(config)).supported) throw new Error('Sin VP9');
+      const r = await fetch(ruta);
+      if (!r.ok) throw new Error(`${r.status} ${ruta}`);
+      decodificador = new VideoDecoder({
+        output(cuadro) { const i = cuadro.timestamp; createImageBitmap(cuadro).then((b) => postMessage({ cuadro: i, b }, [b]), fallar).finally(() => cuadro.close()); },
+        error: fallar,
+      });
+      decodificador.configure(config);
+      lector = r.body.getReader(); tope = hasta; leer();
+    },
+    async todo() { tope = Infinity; leer(); },
+    async grupo({ de, a }) {
+      for (let i = de; i < a; i++) decodificador.decode(new EncodedVideoChunk({ type: i === de ? 'key' : 'delta', timestamp: i, data: trozos[i] }));
+      await decodificador.flush(); postMessage({ grupo: de });
+    },
+  };
+  onmessage = ({ data }) => acciones[data.accion](data).catch(fallar);
+}
+function abrirVideo(ruta, { alRecibir, alCuadro, alGrupo, alFallar }) {
+  if (!('VideoDecoder' in window)) throw new Error('Sin WebCodecs');
+  const url = URL.createObjectURL(new Blob([`(${trabajador})()`], { type: 'text/javascript' })), obrero = new Worker(url), enCurso = new Set();
+  let total = 0, recibidos = 0, entero = false;
+  const cerrar = () => { obrero.terminate(); URL.revokeObjectURL(url); };
+  obrero.onerror = (e) => { cerrar(); alFallar(e); };
+  obrero.onmessage = ({ data }) => {
+    if ('b' in data) alCuadro(data.cuadro, data.b);
+    else if ('recibidos' in data) { ({ total, recibidos } = data); alRecibir(); }
+    else if ('grupo' in data) { const g = data.grupo / GRUPO; enCurso.delete(g); alGrupo(g); }
+    else { cerrar(); alFallar(data.falla); }
+  };
+  obrero.postMessage({ accion: 'abrir', ruta: new URL(ruta, location.href).href, hasta: GRUPO * 5 });
+  return {
+    total: () => total,
+    todo() { if (!entero) { entero = true; obrero.postMessage({ accion: 'todo' }); } },
+    /** true si el grupo ya está pedido o se pudo pedir. */
+    pedir(g) {
+      const de = g * GRUPO, a = Math.min(total, de + GRUPO);
+      if (enCurso.has(g)) return true;
+      if (!total || recibidos < a || enCurso.size >= 3) return false;
+      enCurso.add(g); obrero.postMessage({ accion: 'grupo', de, a });
+      return true;
+    },
+    cerrar,
+  };
+}
 function crearPelicula({ lienzo, secciones, tomas, alAvanzar }) {
   const CERCA = 8, A_LA_VEZ = 6, raiz = document.documentElement;
   const calma = matchMedia('(prefers-reduced-motion: reduce)'), ahorro = !!navigator.connection?.saveData;
   const lapiz = lienzo.getContext('2d', { alpha: false });
-  let toma, fotos, listas, enCola, resto, activas = 0, vuelta = 0;
+  let toma, video, grupos, rumbo = 1, veloz = 0, fotos, listas, enCola, resto, activas = 0, vuelta = 0;
   let ancho = 0, alto = 0, aqui = 0, pintado = null, id = 0, antes = 0;
   const quieta = () => calma.matches || ahorro;
   const fijo = (s) => (Number(s.dataset.de) + Number(s.dataset.a)) / 2;
@@ -236,28 +346,54 @@ function crearPelicula({ lienzo, secciones, tomas, alAvanzar }) {
     const alta = innerHeight;
     for (let i = 0; i < secciones.length; i++) {
       const s = secciones[i], caja = s.getBoundingClientRect(), de = Number(s.dataset.de), a = Number(s.dataset.a), sigue = secciones[i + 1];
-      if (caja.bottom <= 0 && sigue) continue;
+      if (sigue && caja.bottom <= 0 && sigue.getBoundingClientRect().top <= 0) continue;
       if (quieta()) return caja.bottom < alta / 2 && sigue ? fijo(sigue) : fijo(s);
       const lectura = Math.max(1, caja.height - alta), leido = Math.min(1, Math.max(0, -caja.top / lectura));
       if (caja.bottom >= alta || !sigue) return de + (a - de) * leido;
-      const f = 1 - caja.bottom / alta;
+      const arriba = sigue.getBoundingClientRect().top;
+      if (arriba <= 0) continue;
+      const f = (alta - caja.bottom) / (alta + arriba - caja.bottom);
       return a + (Number(sigue.dataset.de) - a) * f * f * (3 - 2 * f);
     }
     return 0;
   };
-  const cuadroDe = (p) => Math.round(Math.min(1, Math.max(0, p)) * (toma.total - 1));
+  const cuantos = () => video?.total() || toma.total;
+  const cuadroDe = (p) => Math.round(Math.min(1, Math.max(0, p)) * (cuantos() - 1));
 
   const elegir = () => {
     const nueva = tomas.find((x) => !x.si || matchMedia(x.si).matches) ?? tomas.at(-1);
     if (nueva === toma) return;
     listas?.forEach((b) => b.close());
+    video?.cerrar(); video = undefined; grupos = new Set();
     toma = nueva; fotos = []; listas = new Map(); pintado = null; vuelta++; activas = 0;
+    if (toma.video && !toma.sinVideo && !quieta()) return proyectar();
     const n = toma.total, orden = new Set([cuadroDe(aqui)]), finos = new Set();
     if (quieta()) secciones.forEach((s) => orden.add(cuadroDe(fijo(s))));
     else for (let paso = 8; paso >= 1; paso /= 2) for (let i = 0; i < n; i += paso) (paso >= 4 ? orden : finos).add(i);
     if (!quieta()) orden.add(n - 1);
     enCola = [...orden]; resto = [...finos].filter((i) => !orden.has(i));
     bajar();
+  };
+  const proyectar = () => {
+    const mia = vuelta, actual = toma;
+    const sinVideo = () => { actual.sinVideo = true; if (mia === vuelta) cambiar(); };
+    enCola = []; resto = [];
+    try {
+      video = abrirVideo(actual.video, {
+        alRecibir: () => { if (mia === vuelta) despertar(); },
+        alCuadro: (i, b) => { if (mia !== vuelta) return b.close(); listas.get(i)?.close(); listas.set(i, b); despertar(); },
+        alGrupo: (g) => { if (mia === vuelta) { grupos.add(g); despertar(); } },
+        alFallar: sinVideo,
+      });
+    } catch { queueMicrotask(sinVideo); }
+  };
+  /** Pide el grupo actual, los que vienen según el rumbo y el anterior; suelta los lejanos. */
+  const prepararVideo = (c) => {
+    if (!video.total()) return;
+    if (scrollY > 0 && video.total()) video.todo();
+    const g = Math.floor(c / GRUPO), ultimo = Math.floor((video.total() - 1) / GRUPO);
+    for (const [i, b] of listas) { const h = Math.floor(i / GRUPO); if ((h - g) * rumbo > 2 || (h - g) * rumbo < -1 ? i !== pintado : false) { b.close(); listas.delete(i); grupos.delete(h); } }
+    for (const h of [g, g + rumbo, g + rumbo * 2, g - rumbo]) if (h >= 0 && h <= ultimo && !grupos.has(h) && !video.pedir(h)) break;
   };
   /** Abierta como archivo suelto no hay fetch: ahí se usa una imagen común. */
   const traer = async (ruta) => {
@@ -282,6 +418,7 @@ function crearPelicula({ lienzo, secciones, tomas, alAvanzar }) {
   };
   /** Descomprime alrededor de c, primero lo más cercano, y suelta lo lejano. */
   const preparar = (c) => {
+    if (toma.video && !toma.sinVideo && !quieta()) { if (video) prepararVideo(c); return; }
     const mia = vuelta;
     for (const [i, b] of listas) if (Math.abs(i - c) > CERCA * 2 && i !== pintado) { b.close?.(); listas.delete(i); }
     for (let d = 0; d <= CERCA; d++) for (const i of d ? [c + d, c - d] : [c]) {
@@ -310,15 +447,22 @@ function crearPelicula({ lienzo, secciones, tomas, alAvanzar }) {
   const ciclo = (ahora) => {
     const dt = Math.min(.05, Math.max(0, (ahora - antes) / 1000)), m = meta();
     antes = ahora;
-    aqui = quieta() ? m : aqui + (m - aqui) * (1 - Math.exp(-dt * 9));
-    if (Math.abs(m - aqui) < .0008) aqui = m;
+    const fuera = secciones.at(-1).getBoundingClientRect().bottom < 0;
+    if (quieta() || fuera) { aqui = m; veloz = 0; } else {
+      // Resorte sin rebote: arranca y frena parejo, aunque la rueda del mouse avance a saltos
+      const w = 13, x = aqui - m, e = Math.exp(-w * dt), t = (veloz + w * x) * dt, paso = m + (x + t) * e - aqui, max = .85 * dt;
+      veloz = Math.abs(paso) > max ? Math.sign(paso) * .85 : (veloz - w * t) * e;
+      aqui += Math.min(max, Math.max(-max, paso));
+      if (Math.abs(m - aqui) < .0005 && Math.abs(veloz) < .004) { aqui = m; veloz = 0; }
+      if (veloz) rumbo = Math.sign(veloz);
+    }
     const c = cuadroDe(aqui);
     bajar(); preparar(c); pintar(c); alAvanzar?.(aqui);
     id = aqui === m ? 0 : requestAnimationFrame(ciclo); // al llegar se detiene: quieta no gasta nada
   };
   const despertar = () => { if (!id) { antes = performance.now(); id = requestAnimationFrame(ciclo); } };
   const medir = () => {
-    const caja = lienzo.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5);
+    const caja = lienzo.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5, Math.max(1, 1700 / caja.width));
     ancho = lienzo.width = Math.max(1, Math.round(caja.width * d)); alto = lienzo.height = Math.max(1, Math.round(caja.height * d));
     pintado = null; elegir(); pintar(cuadroDe(aqui)); despertar(); // se repinta ya: cambiar el tamaño borra el lienzo
   };
@@ -330,9 +474,10 @@ function crearPelicula({ lienzo, secciones, tomas, alAvanzar }) {
   calma.addEventListener('change', cambiar);
   return lienzo.pelicula = {
     ir(p) { aqui = p; const c = cuadroDe(p); preparar(c); pintar(c); }, // para filmar o probar
-    lista: () => fotos.filter(Boolean).length,
+    lista: () => (video ? listas.size : fotos.filter(Boolean).length),
+    get estado() { return { aqui, meta: meta(), pintado, cuadro: cuadroDe(aqui), video: !!video }; },
     destruir() {
-      cancelAnimationFrame(id); vuelta++; raiz.classList.remove('con-pelicula'); delete lienzo.dataset.lista; mide.disconnect(); listas?.forEach((b) => b.close());
+      cancelAnimationFrame(id); vuelta++; video?.cerrar(); raiz.classList.remove('con-pelicula'); delete lienzo.dataset.lista; mide.disconnect(); listas?.forEach((b) => b.close());
       removeEventListener('scroll', despertar); calma.removeEventListener('change', cambiar);
     },
   };
@@ -347,39 +492,70 @@ crearPelicula({
   lienzo: document.getElementById('pelicula'),
   secciones: [...document.querySelectorAll('.guion section')],
   tomas: [
-    { carpeta: 'pagina/mercado/v', total: 54, foco: [.5, .3], si: '(max-aspect-ratio: 1/1)' },
-    { carpeta: 'pagina/mercado/h', total: 84, foco: [.35, .5] },
+    { video: 'pagina/mercado/v.ivf', carpeta: 'pagina/mercado/v', total: 54, foco: [.5, .3], si: '(max-aspect-ratio: 1/1)' },
+    { video: 'pagina/mercado/h.ivf', carpeta: 'pagina/mercado/h', total: 84, foco: [.35, .5] },
   ],
 });
-// Cocina: cada línea viaja de su papel a la tanda de su plato, y vuelve
-const papeles = document.getElementById('papeles'), tandas = document.getElementById('tandas'), lineas = [...document.querySelectorAll('.linea')], quieto = matchMedia('(prefers-reduced-motion: reduce)');
-lineas.forEach((l) => { l.casa = l.parentElement; });
-let viaje = 0;
+// Cocina: cada línea viaja de su papel a la tanda de su plato, y vuelve.
+// Las dos vistas ocupan el mismo lugar; lo que vuela son copias en una capa aparte, así nada se recorta ni empuja a lo demás.
+const quieto = matchMedia('(prefers-reduced-motion: reduce)'), barra = document.querySelector('.barra');
+const vistas = { papeles: document.getElementById('papeles'), tandas: document.getElementById('tandas') };
+const pares = [...vistas.papeles.querySelectorAll('.linea')].map((papeles) => {
+  const tandas = papeles.cloneNode(true);
+  document.querySelector(`[data-t=${papeles.classList[1]}]`).append(tandas);
+  return { papeles, tandas };
+});
+const vuelo = document.createElement('div'); vuelo.className = 'vuelo'; vuelo.setAttribute('aria-hidden', 'true'); barra.append(vuelo);
+const mostrar = (cual) => Object.entries(vistas).forEach(([n, v]) => { v.classList.toggle('fuera', n !== cual); v.inert = n !== cual; });
+vistas.tandas.hidden = false; mostrar('papeles');
+let vista = 'papeles', viaje = 0;
 const ver = (cual) => {
-  const boton = document.querySelector(`[data-ver=${cual}]`); if (boton.getAttribute('aria-pressed') === 'true') return;
-  const antes = lineas.map((l) => l.getBoundingClientRect()), mia = ++viaje;
-  lineas.forEach((l) => l.getAnimations().forEach((a) => a.cancel()));
-  document.querySelectorAll('[data-ver]').forEach((b) => b.setAttribute('aria-pressed', b === boton));
-  papeles.hidden = cual !== 'papeles'; tandas.hidden = cual !== 'tandas';
-  lineas.forEach((l) => (cual === 'tandas' ? document.querySelector(`[data-t=${l.classList[1]}]`) : l.casa).append(l));
+  if (cual === vista) return;
+  const mia = ++viaje, sale = vista, volando = vuelo.childElementCount ? [...vuelo.children].map((c) => c.getBoundingClientRect()) : null;
+  const marco = barra.getBoundingClientRect();
+  // Primero se mide todo, después se escribe
+  const rutas = pares.map((par, i) => ({ de: volando?.[i] ?? par[sale].getBoundingClientRect(), a: par[cual].getBoundingClientRect() }));
+  vuelo.replaceChildren(); pares.forEach((p) => { p.papeles.classList.remove('espera'); p.tandas.classList.remove('espera'); });
+  vista = cual; mostrar(cual);
+  document.querySelectorAll('[data-ver]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ver === cual));
   if (quieto.matches) return;
-  const ahora = lineas.map((l) => l.getBoundingClientRect());
-  lineas.forEach((l, i) => { l.style.position = 'relative'; l.style.zIndex = 2; l.animate([{ transform: `translate(${antes[i].left - ahora[i].left}px,${antes[i].top - ahora[i].top}px)` }, { transform: 'none' }], { duration: 620, delay: i * 35, easing: 'cubic-bezier(.3,.9,.3,1)', fill: 'backwards' }).finished.then(() => { if (mia === viaje) l.style.zIndex = ''; }, () => {}); });
-  (cual === 'tandas' ? tandas : papeles).querySelectorAll('article').forEach((t, i) => t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: i * 40, fill: 'backwards' }));
+  const copias = pares.map((par, i) => {
+    const { a } = rutas[i], c = par[cual].cloneNode(true);
+    c.style.cssText = `left:${a.left - marco.left}px;top:${a.top - marco.top}px;width:${a.width}px`;
+    par[cual].classList.add('espera');
+    return c;
+  });
+  vuelo.className = `vuelo ${cual}-v`; vuelo.append(...copias);
+  Promise.all(copias.map((c, i) => {
+    const { de, a } = rutas[i];
+    return c.animate([{ transform: `translate(${de.left - a.left}px,${de.top - a.top}px)` }, { transform: 'none' }], { duration: 620, delay: i * 25, easing: 'cubic-bezier(.5,0,.12,1)', fill: 'both' }).finished;
+  })).then(() => { if (mia !== viaje) return; pares.forEach((p) => p[cual].classList.remove('espera')); vuelo.replaceChildren(); }, () => {});
 };
 document.querySelectorAll('[data-ver]').forEach((b) => b.addEventListener('click', () => { visto.disconnect(); ver(b.dataset.ver); }));
-// Las fotos de los platos se piden al acercarse, para que ya estén cuando se junten las tandas
-const cerca = new IntersectionObserver(([e]) => { if (e.isIntersecting) { cerca.disconnect(); tandas.querySelectorAll('img').forEach((f) => { f.loading = 'eager'; }); } }, { rootMargin: '100% 0px' });
-cerca.observe(papeles);
+// Las fotos de los platos se piden y descomprimen al acercarse, para que ya estén cuando se junten las tandas
+const cerca = new IntersectionObserver(([e]) => { if (e.isIntersecting) { cerca.disconnect(); vistas.tandas.querySelectorAll('img').forEach((f) => { f.loading = 'eager'; f.decode?.().catch(() => {}); }); } }, { rootMargin: '100% 0px' });
+cerca.observe(barra);
 // La primera vez que se ve completa, los papeles se juntan solos
-const visto = new IntersectionObserver(([e]) => { if (e.isIntersecting) { visto.disconnect(); setTimeout(() => ver('tandas'), quieto.matches ? 0 : 1400); } }, { threshold: .55 });
-if (!quieto.matches) visto.observe(papeles);
-// Señal
-const corte = document.getElementById('corte'), estado = document.getElementById('estado');
+const visto = new IntersectionObserver(([e]) => { if (e.isIntersecting) { visto.disconnect(); setTimeout(() => { if (!viaje) ver('tandas'); }, 1700); } }, { threshold: .55 });
+if (!quieto.matches) visto.observe(vistas.papeles);
+// Señal: sin internet el pedido espera en el celular; al volver, sale
+const corte = document.getElementById('corte'), estado = document.getElementById('estado'), senal = document.getElementById('senal'), pase = document.getElementById('pase');
 corte.addEventListener('click', () => {
-  const hay = corte.getAttribute('aria-checked') !== 'true'; corte.setAttribute('aria-checked', hay); document.getElementById('senal').classList.toggle('sin', !hay);
+  const hay = corte.getAttribute('aria-checked') !== 'true'; corte.setAttribute('aria-checked', hay);
+  senal.classList.toggle('sin', !hay); senal.classList.toggle('volvio', hay); pase.textContent = hay ? 'Enviado' : 'En cola';
   estado.textContent = hay ? 'Volvió la señal: el pedido que esperaba ya está en la cocina.' : 'Sin señal: el mozo sigue anotando y hay 1 pedido en cola.';
 });
+// Entradas: una sola vez, y solo lo que todavía no se ve
+document.documentElement.classList.add('anima');
+const entran = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('ya'); entran.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+document.querySelectorAll('.cocina header>div:first-child,.senal h2,.dia h2,.prueba h2,.tablon').forEach((n) => { n.classList.add('ve-luego'); entran.observe(n); });
+entran.observe(document.querySelector('.barras')); entran.observe(vistas.papeles);
+// Barra fija: aparece al terminar la película y marca la sección que se está leyendo
+const fija = document.getElementById('fija');
+new IntersectionObserver(([e]) => fija.classList.toggle('puesta', !e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '-64px 0px 0px 0px' }).observe(document.querySelector('.cine'));
+const enlaces = new Map([...fija.querySelectorAll('nav a')].map((a) => [a.hash.slice(1), a]));
+const leyendo = new IntersectionObserver((es) => es.forEach((e) => { const a = enlaces.get(e.target.id); if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }), { rootMargin: '-45% 0px -54% 0px' });
+enlaces.forEach((_, id) => leyendo.observe(document.getElementById(id)));
 // Contacto
 const escribir = document.getElementById('escribir'), aviso = document.getElementById('aviso');
 if (CONTACTO.whatsapp) { escribir.href = `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(MENSAJE)}`; }

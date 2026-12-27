@@ -97,7 +97,7 @@ npm test
 python3 -m http.server 8000
 ```
 
-La película del mercado es una secuencia de imágenes que avanza con el scroll. Al abrir se baja la cuarta parte y el resto llega cuando la persona empieza a bajar. Con movimiento reducido o ahorro de datos queda una imagen fija por sección.
+La película del mercado es una maqueta 3D ya renderizada que avanza con el scroll. Va en dos videos VP9 (`pagina/mercado/h.ivf` para pantallas anchas y `v.ivf` para celulares) con un cuadro completo cada doce. WebCodecs descomprime solo los cuadros cercanos. Los navegadores sin WebCodecs usan las mismas escenas en WebP, y con movimiento reducido o ahorro de datos queda una imagen fija por sección.
 
 El número de WhatsApp del botón va en `CONTACTO`, dentro de `index.html`.
 
