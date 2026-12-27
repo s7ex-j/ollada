@@ -15,3 +15,12 @@ En las capturas aparecen estas fotos de Wikimedia Commons. Están recortadas y r
 | Puré de papa con pollo | MiguelAlanCS | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Pollo_al_horno_Per%C3%BA.jpg) |
 
 Las capturas que muestran fotos con licencia CC BY-SA (`pedir`, `pedir-celular`, `sin-senal-celular`, `carta-celular` y `pantalla-cocina`) se comparten con licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+En la página web, las tarjetas de platos usan las mismas fotos de arroz con pollo, ají de gallina, lomo saltado y tallarines verdes, recortadas y reducidas. Las de arroz con pollo y tallarines verdes, y las capturas de `pagina/`, se comparten con licencia CC BY-SA 4.0.
+
+## Tipos de letra
+
+Los dos se usan con la [SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/).
+
+- Sansita Black: Copyright 2016 [The Sansita Project Authors](https://github.com/Omnibus-Type/Sansita).
+- Plus Jakarta Sans: Copyright 2020 [The Plus Jakarta Sans Project Authors](https://github.com/tokotype/PlusJakartaSans).

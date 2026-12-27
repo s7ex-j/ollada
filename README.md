@@ -89,6 +89,18 @@ npm test
 | [`estados.ts`](muestra/src/estados.ts) | Por qué estados pasa un pedido y qué cambios no se permiten |
 | [`rutas.ts`](muestra/src/rutas.ts) | El camino a pie por los pasillos, con pocas vueltas (Dijkstra) |
 
+## Página web
+
+[`index.html`](index.html) y [`pagina/`](pagina/) son la página de presentación. No necesita compilarse ni usa librerías. Para verla en tu computadora:
+
+```bash
+python3 -m http.server 8000
+```
+
+La película del mercado es una secuencia de imágenes que avanza con el scroll. Al abrir se baja la cuarta parte y el resto llega cuando la persona empieza a bajar. Con movimiento reducido o ahorro de datos queda una imagen fija por sección.
+
+El número de WhatsApp del botón va en `CONTACTO`, dentro de `index.html`.
+
 ## Cómo se desarrolló
 
 El recorrido, con lo que se descartó y lo que salió mal, está en [docs/desarrollo.md](docs/desarrollo.md).

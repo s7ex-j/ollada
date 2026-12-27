@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ollada: pedidos para restaurantes de mercado</title>
+<meta name="description" content="El mozo anota en el celular, la cocina junta los platos iguales y el reparto llega al puesto correcto, aunque solo sepan el apodo.">
+<meta name="theme-color" content="#f26835">
+<link rel="canonical" href="https://s7ex-j.github.io/ollada/">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:url" content="https://s7ex-j.github.io/ollada/">
+<meta property="og:title" content="Ollada: pedidos para restaurantes de mercado"><meta property="og:description" content="El almuerzo llega al puesto correcto, aunque solo sepan el apodo.">
+<meta property="og:image" content="https://s7ex-j.github.io/ollada/pagina/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ollada, pedidos para restaurantes de mercado">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="pagina/icono.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="pagina/letra/sansita.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="pagina/letra/jakarta.woff2" crossorigin>
+<link rel="preload" as="image" href="pagina/mercado/h/000.webp" media="not all and (max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="pagina/mercado/v/000.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<style>
+@font-face { font-family:Sansita; src:url(pagina/letra/sansita.woff2) format("woff2"); font-weight:900; font-display:swap }
+@font-face { font-family:Jakarta; src:url(pagina/letra/jakarta.woff2) format("woff2"); font-weight:200 800; font-display:swap }
+/* Naranja de la app, verde y amarillo de los toldos, papel blanco de comanda. */
+:root { --ruta:#f26835; --toldo:#125a37; --toldo-hondo:#0c4529; --letrero:#f8bd2e; --papel:#fff; --tinta:#1c1a1f; --gris:#5d5963; --linea:#dedbe0; --lado:clamp(1.25rem,5vw,5rem) }
+* { box-sizing:border-box; margin:0 }
+html { background:var(--papel); -webkit-text-size-adjust:100% }
+body { color:var(--tinta); font:500 1.125rem/1.5 Jakarta,system-ui,sans-serif }
+h1,h2,h3 { font-family:Sansita,"Cooper Black",Georgia,serif; font-weight:900; line-height:.96; letter-spacing:-.012em; text-wrap:balance }
+h1 { font-size:clamp(3.1rem,min(5.9vw,13svh),7.5rem) } h2 { font-size:clamp(2.6rem,min(5.6vw,13svh),6.5rem) }
+p { text-wrap:pretty; max-width:40ch } img { display:block; max-width:100%; height:auto }
+a { color:inherit } :focus-visible { outline:3px solid currentColor; outline-offset:4px }
+.boton { display:inline-flex; align-items:center; min-height:3.5rem; padding:.5rem 1.75rem; border:0; border-radius:.9rem; background:var(--tinta); color:#fff; font:700 1.125rem/1.2 Jakarta,sans-serif; text-decoration:none; cursor:pointer }
+.boton:hover { background:#3a363f } .boton:focus-visible,.corte:focus-visible { outline-color:var(--tinta) }
+
+.cine { position:relative; background:var(--ruta) }
+.sala { position:sticky; top:0; height:100svh; overflow:hidden; background:var(--ruta) url(pagina/mercado/h/000.webp) 35% 50%/cover no-repeat }
+.sala canvas { position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0 }
+.con-pelicula .sala { background:var(--ruta) } .con-pelicula canvas { opacity:1 }
+.velo { position:absolute; inset:0; opacity:0; background:linear-gradient(90deg,rgb(242 104 53/.98) 20%,rgb(242 104 53/.72) 38%,rgb(242 104 53/0) 58%) }
+.guion { margin-top:-100svh; position:relative }
+.guion section { height:190svh; padding:0 var(--lado) } .guion section:last-child { height:150svh }
+.texto { position:sticky; top:0; height:100svh; padding:clamp(1.5rem,6svh,4rem) 0; display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start; gap:1.25rem }
+.texto h1 { max-width:5.4em } .texto h2 { max-width:6em } .texto p { max-width:27ch; font-size:1.25rem }
+.texto .nombre { position:absolute; top:clamp(1rem,3svh,2rem); left:0; right:0; max-width:none; display:flex; justify-content:space-between; align-items:center; font-size:1.125rem }
+.nombre b { font:900 1.75rem/1 Sansita,serif } .nombre a { min-height:2.75rem; display:inline-flex; align-items:center; font-weight:700 }
+
+/* Faldón de toldo: el borde festoneado de los puestos, colgando sobre la sección siguiente. */
+.faldon { --f:clamp(2.5rem,5.5vw,5rem); position:relative; z-index:1; height:calc(var(--f)*1.05); margin-bottom:calc(var(--f)*-1.05);
+  background:repeating-linear-gradient(90deg,var(--a) 0 var(--f),#fff 0 calc(var(--f)*2)); filter:drop-shadow(0 .5rem .4rem rgb(0 0 0/.22));
+  -webkit-mask:linear-gradient(#000 0 0) top/100% 56% no-repeat,radial-gradient(circle at 50% 50%,#000 49.5%,#0000 50.5%) 0 100%/var(--f) var(--f) repeat-x; mask:linear-gradient(#000 0 0) top/100% 56% no-repeat,radial-gradient(circle at 50% 50%,#000 49.5%,#0000 50.5%) 0 100%/var(--f) var(--f) repeat-x }
+
+.cocina { background:var(--toldo); color:#fff; padding:clamp(8rem,20svh,12rem) var(--lado) clamp(4rem,12svh,8rem) }
+.cocina header { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1.5rem 3rem; align-items:end; margin-bottom:clamp(2rem,6svh,4rem) } .cocina h2 { max-width:7em }
+.cocina header p { max-width:44ch; margin-top:1.25rem }
+.cambio { display:flex; padding:.35rem; border-radius:1.1rem; background:var(--toldo-hondo) }
+.cambio button { min-height:3rem; padding:0 1.35rem; border:0; border-radius:.8rem; background:none; color:#fff; font:700 1.0625rem/1 Jakarta,sans-serif; cursor:pointer; white-space:nowrap } .cambio button:focus-visible { outline-color:#fff } .cambio button[aria-pressed=true] { background:var(--letrero); color:var(--tinta) }
+.barra { position:relative; min-height:31rem }
+.barra ul { list-style:none; padding:0 }
+.papeles { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:1.1rem; align-items:start; border-top:.8rem solid #b9c0c4; border-radius:.3rem }
+.papel { min-width:0; background:#fff; color:var(--tinta); padding:1.35rem 1rem 1.6rem; margin-top:-.3rem; min-height:18rem; box-shadow:0 .9rem 1.4rem -.5rem rgb(0 0 0/.4); transform:rotate(var(--g)); transform-origin:50% 0;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - .5rem),95% 100%,90% calc(100% - .5rem),85% 100%,80% calc(100% - .5rem),75% 100%,70% calc(100% - .5rem),65% 100%,60% calc(100% - .5rem),55% 100%,50% calc(100% - .5rem),45% 100%,40% calc(100% - .5rem),35% 100%,30% calc(100% - .5rem),25% 100%,20% calc(100% - .5rem),15% 100%,10% calc(100% - .5rem),5% 100%,0 calc(100% - .5rem)) }
+.papel h3 { font-size:2rem } .papel>p { color:var(--gris); font-size:1rem; line-height:1.3; min-height:2.6em; margin:.35rem 0 1rem }
+.linea { display:flex; gap:.55rem; align-items:baseline; padding:.6rem .7rem; border-radius:.6rem; font-weight:700; font-size:1rem; line-height:1.25; color:var(--tinta); background:var(--c) } .linea+.linea { margin-top:.5rem }
+.linea .de { display:none } .linea em { display:block; font-style:normal; font-weight:500 }
+.lomo { --c:#ffc9b8 } .aji { --c:#ffe08a } .arroz { --c:#ffd0a0 } .tallarin { --c:#c9e8ae }
+.tandas { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem } .tandas[hidden],.papeles[hidden] { display:none }
+.tanda { position:relative; background:#fff; color:var(--tinta); border-radius:1.4rem; padding:.6rem .6rem 1rem; min-height:31rem }
+.tanda img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:.9rem }
+.tanda .n { position:absolute; right:1.1rem; top:1.1rem; min-width:4.5rem; height:4.5rem; display:grid; place-items:center; border-radius:50%; background:var(--letrero); font:900 3rem/1 Sansita,serif }
+.tanda h3 { font-size:1.75rem; padding:1rem .5rem .8rem; min-height:3.1em; display:flex; align-items:center }
+.tandas .linea .plato { display:none } .tandas .linea .de { display:inline }
+
+.senal { background:var(--letrero); display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:clamp(2rem,6vw,6rem); padding:0 var(--lado); overflow:hidden }
+.senal>div:first-child { padding:clamp(4rem,14svh,9rem) 0; display:grid; gap:1.5rem; align-content:center; justify-items:start } .senal h2 { font-size:clamp(3rem,min(7.4vw,17svh),9rem) }
+.corte { display:inline-flex; align-items:center; gap:1rem; min-height:3.5rem; padding:.4rem 1.5rem .4rem .6rem; border:0; border-radius:99px; background:var(--tinta); color:#fff; font:700 1.125rem/1.2 Jakarta,sans-serif; cursor:pointer; text-align:left }
+.corte i { flex:none; width:4.5rem; height:2.5rem; border-radius:99px; background:#2fae62; position:relative; transition:background .2s } .corte i::after { content:""; position:absolute; inset:.3rem auto .3rem .3rem; width:1.9rem; border-radius:50%; background:#fff; transform:translateX(2rem); transition:transform .25s cubic-bezier(.3,1.3,.5,1) }
+.corte[aria-checked=false] i { background:#7a7580 } .corte[aria-checked=false] i::after { transform:none }
+.celu { align-self:end; justify-self:center; position:relative; width:min(100%,25rem); aspect-ratio:640/1300; max-height:min(44rem,88svh); margin-top:clamp(3rem,9svh,6rem); border:.7rem solid var(--tinta); border-bottom:0; border-radius:3rem 3rem 0 0; overflow:hidden; background:#f4f2ee; box-shadow:0 0 5rem rgb(90 55 0/.35) }
+.celu img { position:absolute; inset:0 0 auto; width:100%; height:auto } .celu img+img { opacity:0; transition:opacity .15s } .sin .celu img+img { opacity:1 }
+
+.dia { padding:clamp(5rem,15svh,9rem) var(--lado); display:grid; gap:clamp(2.5rem,7svh,5rem) } .dia h2 { max-width:9em }
+.horas { list-style:none; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.5rem clamp(1.25rem,3vw,3rem) }
+.horas p { max-width:36ch } .horas h3 { font-size:2.75rem; margin-bottom:.6rem } .horas time,.horas .cuando { display:block; color:#b4430a; font-weight:700; margin-bottom:.35rem }
+.horas .grande { grid-column:1/-1; display:grid; grid-template-columns:minmax(0,3fr) minmax(0,9fr); gap:clamp(1.5rem,3vw,3rem); align-items:end } .grande img { width:100%; height:auto; border-radius:1.2rem; box-shadow:0 2.5rem 4rem -2rem rgb(28 26 31/.45),0 0 0 1px var(--linea) }
+
+.prueba { background:#efeef1; padding:clamp(4rem,14svh,8rem) var(--lado); display:grid; gap:clamp(2rem,6svh,4rem) } .prueba h2 { max-width:9.5em; margin-bottom:1.25rem }
+.barras { display:grid; gap:clamp(1.5rem,4svh,2.5rem) } .barras div { display:grid; gap:.5rem }
+.barras dd { margin:0; display:flex; align-items:center; gap:1.25rem; font:900 clamp(2.5rem,6vw,5.5rem)/1 Sansita,serif; white-space:nowrap } .barras small { font:600 1.125rem Jakarta,sans-serif }
+.barras i { flex:none; height:clamp(1rem,2vw,1.75rem); width:calc(var(--m)*.7%); --c:#b0abb6; background:linear-gradient(90deg,var(--c) 68%,#0000 0) 0 0/clamp(1.6rem,3.2vw,3rem) 100% round } .barras .si i { --c:var(--ruta) }
+.barras dt { font-weight:600 } .aclara { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem 4rem } .aclara p { max-width:52ch }
+
+.cierre { background:var(--ruta); padding:clamp(4rem,12svh,8rem) var(--lado) 0; display:grid; justify-items:center }
+.tablon { position:relative; background:var(--letrero); border-radius:.7rem; padding:clamp(2rem,6vw,5rem) clamp(1.5rem,6vw,6rem); display:grid; gap:1.5rem; justify-items:start; max-width:75rem; box-shadow:inset 0 -.45rem 0 #d99b12,0 2rem 3rem -1rem rgb(90 25 0/.5) } .tablon h2 { font-size:clamp(3rem,8.4vw,8.5rem) } .tablon p { font-size:1.25rem; max-width:46ch }
+.patas { width:min(75rem,100%); height:clamp(5rem,16svh,10rem); background:linear-gradient(90deg,#0000 14%,#a9713d 14% 16%,#0000 16% 84%,#a9713d 84% 86%,#0000 86%) }
+.aviso { background:#fff; border-radius:.9rem; padding:1.1rem 1.25rem; display:grid; gap:.8rem; justify-items:start; width:min(100%,32rem) } .aviso[hidden] { display:none } .tablon .aviso p { font-size:1.0625rem } .aviso button { min-height:2.75rem; padding:0 1rem; border:2px solid var(--tinta); border-radius:.6rem; background:none; font:700 1rem Jakarta,sans-serif; color:inherit; cursor:pointer }
+footer { background:var(--tinta); color:#fff; padding:2.5rem var(--lado); display:flex; flex-wrap:wrap; gap:1rem 3rem; justify-content:space-between; font-size:1rem } footer p { max-width:62ch } footer a { display:inline-flex; align-items:center; min-height:2.75rem; min-width:2.75rem }
+
+@media (max-width:1100px) { .papeles { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem 1.1rem } .barra { min-height:39rem } .tandas { grid-template-columns:repeat(2,minmax(0,1fr)) } .tanda { min-height:0 } .tanda img { aspect-ratio:2/1 } .tanda h3 { min-height:0 } .horas .grande { grid-template-columns:minmax(0,1fr) } }
+@media (max-aspect-ratio:1/1) {
+  .sala { background-image:url(pagina/mercado/v/000.webp); background-position:50% 30% } h1 { font-size:clamp(2.6rem,min(11.6vw,6.2svh),6rem) } .texto { gap:.75rem; padding-bottom:3svh } .texto h1,.texto h2 { max-width:none } .texto p { font-size:1.0625rem; max-width:38ch }
+  .velo { background:linear-gradient(rgb(242 104 53/0) 40%,rgb(242 104 53/.97) 62%) }
+}
+@media (max-aspect-ratio:1/1) and (max-height:720px) { h1 { font-size:2.15rem } .texto h2 { font-size:2.2rem } .texto { gap:.5rem } .texto p { font-size:1rem; line-height:1.4 } .texto .boton { min-height:3rem } }
+@media (max-width:760px) {
+  .cocina header { grid-template-columns:minmax(0,1fr) } .cambio { justify-self:stretch } .cambio button { flex:1; padding:0 .5rem }
+  .papeles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem .75rem } .papel { padding:1.1rem .7rem 1.4rem; min-height:14.5rem } .linea { padding:.5rem .55rem; font-size:.9375rem } .tandas { gap:.75rem } .tanda img { aspect-ratio:1/1 } .grande img { height:26rem; object-fit:cover; object-position:16% 0 } .tanda { padding:.4rem .4rem .7rem; border-radius:1.1rem } .tanda h3 { font-size:1.35rem; padding:.7rem .35rem; min-height:3.3em } .tanda .n { min-width:3.4rem; height:3.4rem; font-size:2.2rem; right:.8rem; top:.8rem } .barra { min-height:50rem }
+  .senal,.aclara { grid-template-columns:minmax(0,1fr) } .senal>div:first-child { padding-bottom:0 } .celu { margin-top:.5rem; max-height:32rem; width:min(100%,20rem) } .horas { grid-template-columns:minmax(0,1fr) } .barras i { width:calc(var(--m)*.62%) }
+}
+@media (max-width:480px) { .nombre a { display:none } }
+@media (max-width:380px) { .tablon .boton { padding-inline:1.1rem; font-size:1.0625rem } }
+@media (max-aspect-ratio:1/1) and (max-height:660px) { h1 { font-size:2rem } .texto h1+p { font-size:.9375rem; line-height:1.35 } .texto .boton { min-height:2.75rem } }
+@media (min-aspect-ratio:1/1) and (max-height:760px) { h1 { font-size:min(5.9vw,9.6svh) } }
+/* Celular echado: el texto cabe en su lado y no pisa los puestos. */
+@media (min-aspect-ratio:1/1) and (max-height:600px) {
+  .texto { gap:.6rem; padding:1rem 0 } .texto h1,.texto h2 { font-size:min(2rem,9svh); max-width:36vw } .texto p { font-size:min(1rem,4.3svh); line-height:1.35; max-width:34vw }
+  .texto .nombre { top:.6rem } .nombre b { font-size:1.35rem } .nombre a { display:none } .texto .boton { min-height:2.75rem; padding:.3rem 1.1rem; font-size:1rem }
+}
+@media (prefers-reduced-motion:reduce) { .guion section,.guion section:last-child { height:130svh } * { transition:none!important } }
+</style>
+</head>
+<body>
+<main>
+<div class="cine">
+  <div class="sala" aria-hidden="true"><canvas id="pelicula" aria-hidden="true"></canvas><div class="velo" id="velo"></div></div>
+  <div class="guion">
+    <section data-de="0" data-a=".04"><div class="texto">
+      <p class="nombre"><b>Ollada</b><a href="#probar">Probarla en mi restaurante</a></p>
+      <h1>Un almuerzo para la señora de las frutas</h1>
+      <p>Ollada lleva los pedidos de tu restaurante de mercado: el mozo los anota en el celular, la cocina los ve al instante y el reparto sabe a qué puesto ir.</p>
+      <a class="boton" href="#probar">Probarla en mi restaurante</a>
+    </div></section>
+    <section data-de=".2" data-a=".32"><div class="texto">
+      <h2>Nadie pide por número de puesto</h2>
+      <p>Piden «para el flaco de los cables». Ollada guarda cada apodo con su punto en el plano del mercado.</p>
+    </div></section>
+    <section data-de=".46" data-a=".62"><div class="texto">
+      <h2>La app sabe por qué pasillo ir</h2>
+      <p>Le dice a quien reparte cuándo salir, qué cargar y en qué orden entregar.</p>
+    </div></section>
+    <section data-de=".97" data-a="1"><div class="texto">
+      <h2>Desde arriba, es el plano de la app</h2>
+      <p>La misma línea naranja, del restaurante al puesto.</p>
+    </div></section>
+  </div>
+</div>
+
+<div class="faldon" style="--a:#c9282b" aria-hidden="true"></div>
+<section class="cocina" id="cocina">
+  <header><div><h2>Seis pedidos, cuatro tandas</h2><p>A la una de la tarde la cocina recibe todo junto. Ollada junta los platos iguales de varios pedidos para que salgan de una vez.</p></div>
+    <div class="cambio" role="group" aria-label="Cómo ver la cocina"><button type="button" data-ver="papeles" aria-pressed="true">Por pedidos</button><button type="button" data-ver="tandas" aria-pressed="false">Por platos</button></div></header>
+  <div class="barra">
+    <div class="papeles" id="papeles">
+      <article class="papel" style="--g:-1.2deg"><h3>#12</h3><p>Mesa 1</p><ul data-p="12"><li class="linea lomo"><span>1</span><span class="plato">Lomo saltado</span><span class="de">para la mesa 1</span></li><li class="linea aji"><span>1</span><span class="plato">Ají de gallina</span><span class="de">para la mesa 1</span></li></ul></article>
+      <article class="papel" style="--g:.8deg"><h3>#13</h3><p>El zapatero</p><ul data-p="13"><li class="linea lomo"><span>2</span><span><span class="plato">Lomo saltado</span><span class="de">para el zapatero</span><em>sin cebolla</em></span></li></ul></article>
+      <article class="papel" style="--g:-.5deg"><h3>#14</h3><p>El flaco de los cables</p><ul data-p="14"><li class="linea lomo"><span>1</span><span class="plato">Lomo saltado</span><span class="de">para el flaco de los cables</span></li><li class="linea arroz"><span>1</span><span class="plato">Arroz con pollo</span><span class="de">para el flaco de los cables</span></li></ul></article>
+      <article class="papel" style="--g:1.3deg"><h3>#15</h3><p>Mesa 3</p><ul data-p="15"><li class="linea tallarin"><span>2</span><span class="plato">Tallarines verdes</span><span class="de">para la mesa 3</span></li><li class="linea aji"><span>1</span><span class="plato">Ají de gallina</span><span class="de">para la mesa 3</span></li></ul></article>
+      <article class="papel" style="--g:-.9deg"><h3>#16</h3><p>La señora de las frutas</p><ul data-p="16"><li class="linea arroz"><span>1</span><span class="plato">Arroz con pollo</span><span class="de">para la señora de las frutas</span></li><li class="linea tallarin"><span>1</span><span class="plato">Tallarines verdes</span><span class="de">para la señora de las frutas</span></li></ul></article>
+      <article class="papel" style="--g:.6deg"><h3>#17</h3><p>Doña Telas</p><ul data-p="17"><li class="linea arroz"><span>2</span><span class="plato">Arroz con pollo</span><span class="de">para doña Telas</span></li></ul></article>
+    </div>
+    <div class="tandas" id="tandas" hidden>
+      <article class="tanda"><img src="pagina/platos/lomo-saltado.webp" width="640" height="480" loading="lazy" alt=""><b class="n">4</b><h3>Lomo saltado</h3><ul data-t="lomo"></ul></article>
+      <article class="tanda"><img src="pagina/platos/arroz-con-pollo.webp" width="640" height="480" loading="lazy" alt=""><b class="n">4</b><h3>Arroz con pollo</h3><ul data-t="arroz"></ul></article>
+      <article class="tanda"><img src="pagina/platos/tallarines-verdes.webp" width="640" height="480" loading="lazy" alt=""><b class="n">3</b><h3>Tallarines verdes</h3><ul data-t="tallarin"></ul></article>
+      <article class="tanda"><img src="pagina/platos/aji-de-gallina.webp" width="640" height="480" loading="lazy" alt=""><b class="n">2</b><h3>Ají de gallina</h3><ul data-t="aji"></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="senal" id="senal">
+  <div><h2>Se cae el internet.<br>El pedido, no.</h2>
+    <p>Queda guardado en el celular del mozo y se envía solo cuando vuelve la señal, sin repetirse.</p>
+    <button class="corte" type="button" role="switch" aria-checked="true" id="corte"><i></i><span>Internet del mercado</span></button>
+    <p id="estado" aria-live="polite">Hay señal: los pedidos entran a la cocina al momento.</p></div>
+  <div class="celu"><img src="pagina/pedir-celular.webp" width="640" height="1385" loading="lazy" alt="Pantalla del mozo para tomar un pedido, con fotos de los platos"><img src="pagina/sin-senal-celular.webp" width="640" height="1385" loading="lazy" alt=""></div>
+</section>
+
+<section class="dia">
+  <h2>Empieza la noche anterior y termina con la caja cuadrada</h2>
+  <ol class="horas">
+    <li><span class="cuando">La noche anterior</span><h3>Compras</h3><p>Calcula para cuántos menús alcanza lo que hay y arma la lista de lo que falta.</p></li>
+    <li><span class="cuando">Por la mañana</span><h3>Menú del día</h3><p>Pones platos, precios y porciones. Se descuentan solas con cada venta.</p></li>
+    <li class="grande"><div><span class="cuando">Al mediodía</span><h3>Todo en un tablero</h3><p>Qué entró, qué está en el fuego, qué ya puede salir y cuánto lleva esperando cada uno.</p></div><img src="pagina/tablero.webp" width="1440" height="900" loading="lazy" alt="Tablero de Ollada con pedidos nuevos, en cocina, listos y en camino"></li>
+    <li><span class="cuando">Todo el día</span><h3>Carta en línea</h3><p>Tus clientes piden desde un enlace, sin crear una cuenta, y marcan su puesto.</p></li>
+    <li><span class="cuando">Al cerrar</span><h3>Caja y ventas</h3><p>Cuánto vendiste, qué falta cobrar y qué platos se pidieron más.</p></li>
+  </ol>
+</section>
+
+<section class="prueba">
+  <div><h2>La hice pasar por 40 mediodías llenos</h2><p>Espera promedio, desde que piden hasta que reciben el almuerzo:</p></div>
+  <dl class="barras">
+    <div style="--m:91"><dt>Cocinando pedido por pedido</dt><dd><i></i><span>91 <small>min</small></span></dd></div>
+    <div style="--m:44"><dt>Juntando platos a ojo, por costumbre</dt><dd><i></i><span>44 <small>min</small></span></dd></div>
+    <div class="si" style="--m:36"><dt>Con el plan de cocina de Ollada</dt><dd><i></i><span>36 <small>min</small></span></dd></div>
+  </dl>
+  <div class="aclara"><p><b>Es una simulación, no un restaurante real.</b> Fueron días de unos 177 platos, con dos cocineros. Los tiempos de cocina y la demanda son supuestos.</p>
+    <p>No gana en todo: si tu cocinero ya junta platos con buen ojo, la mitad de los pedidos espera un poco más (25 minutos en vez de 19). Donde ayuda es en las esperas largas. <a href="https://github.com/s7ex-j/ollada/blob/main/docs/simulacion.md">Ver cómo se midió</a></p></div>
+</section>
+
+<div class="faldon" style="--a:var(--toldo)" aria-hidden="true"></div>
+<section class="cierre" id="probar" style="padding-top:clamp(8rem,20svh,13rem)">
+  <div class="tablon"><h2>Falta el primer restaurante</h2>
+    <p>Ollada ya funciona, pero ninguno la usa todavía. Si el tuyo reparte almuerzos en un mercado, escríbeme y la preparamos con tu carta y tu plano.</p>
+    <a class="boton" id="escribir" href="#probar">Probarla en mi restaurante</a>
+    <div class="aviso" id="aviso" role="status" hidden></div></div>
+  <div class="patas" aria-hidden="true"></div>
+</section>
+</main>
+<footer><p>Los pedidos, apodos y precios que se ven aquí son de ejemplo. Fotos de platos de Wikimedia Commons: <a href="https://github.com/s7ex-j/ollada/blob/main/CREDITOS.md">autores y licencias</a>.</p><p>Hecho por <a href="https://github.com/s7ex-j">s7ex-j</a></p></footer>
+<script>
+// Lo único que falta para publicar: el número, con código de país y sin signos. Ejemplo: '51900000000'
+const CONTACTO = { whatsapp: '' };
+const MENSAJE = 'Hola, tengo un restaurante en un mercado y quiero probar Ollada.';
+/**
+ * Película: una secuencia de imágenes que avanza con el scroll. No usa WebGL ni tarjeta gráfica.
+ *
+ * Cada sección lleva data-de y data-a: el tramo de película (0 a 1) que pasa mientras se lee.
+ * Entre una sección y la siguiente la película recorre sola lo que falta.
+ *
+ * tomas: [{ carpeta, total, foco: [x, y], si: 'consulta de medios' }]; gana la primera que cumpla.
+ * Los cuadros se bajan de lo grueso a lo fino. Al abrir llega solo la cuarta parte, que ya permite recorrerla;
+ * el resto se pide cuando la persona empieza a bajar, y se detiene si ya pasó de largo.
+ * Se guardan como blob para que se descompriman fuera del hilo principal y el scroll no se trabe.
+ * En memoria solo quedan descomprimidos los cercanos; todos juntos pesarían cientos de megas.
+ * Movimiento reducido o ahorro de datos: un cuadro fijo por sección. Si nada carga, queda el fondo de CSS.
+ */
+function crearPelicula({ lienzo, secciones, tomas, alAvanzar }) {
+  const CERCA = 8, A_LA_VEZ = 6, raiz = document.documentElement;
+  const calma = matchMedia('(prefers-reduced-motion: reduce)'), ahorro = !!navigator.connection?.saveData;
+  const lapiz = lienzo.getContext('2d', { alpha: false });
+  let toma, fotos, listas, enCola, resto, activas = 0, vuelta = 0;
+  let ancho = 0, alto = 0, aqui = 0, pintado = null, id = 0, antes = 0;
+  const quieta = () => calma.matches || ahorro;
+  const fijo = (s) => (Number(s.dataset.de) + Number(s.dataset.a)) / 2;
+
+  /** Lugar en la película según el scroll: lee la sección y luego viaja a la siguiente. */
+  const meta = () => {
+    const alta = innerHeight;
+    for (let i = 0; i < secciones.length; i++) {
+      const s = secciones[i], caja = s.getBoundingClientRect(), de = Number(s.dataset.de), a = Number(s.dataset.a), sigue = secciones[i + 1];
+      if (caja.bottom <= 0 && sigue) continue;
+      if (quieta()) return caja.bottom < alta / 2 && sigue ? fijo(sigue) : fijo(s);
+      const lectura = Math.max(1, caja.height - alta), leido = Math.min(1, Math.max(0, -caja.top / lectura));
+      if (caja.bottom >= alta || !sigue) return de + (a - de) * leido;
+      const f = 1 - caja.bottom / alta;
+      return a + (Number(sigue.dataset.de) - a) * f * f * (3 - 2 * f);
+    }
+    return 0;
+  };
+  const cuadroDe = (p) => Math.round(Math.min(1, Math.max(0, p)) * (toma.total - 1));
+
+  const elegir = () => {
+    const nueva = tomas.find((x) => !x.si || matchMedia(x.si).matches) ?? tomas.at(-1);
+    if (nueva === toma) return;
+    listas?.forEach((b) => b.close());
+    toma = nueva; fotos = []; listas = new Map(); pintado = null; vuelta++; activas = 0;
+    const n = toma.total, orden = new Set([cuadroDe(aqui)]), finos = new Set();
+    if (quieta()) secciones.forEach((s) => orden.add(cuadroDe(fijo(s))));
+    else for (let paso = 8; paso >= 1; paso /= 2) for (let i = 0; i < n; i += paso) (paso >= 4 ? orden : finos).add(i);
+    if (!quieta()) orden.add(n - 1);
+    enCola = [...orden]; resto = [...finos].filter((i) => !orden.has(i));
+    bajar();
+  };
+  /** Abierta como archivo suelto no hay fetch: ahí se usa una imagen común. */
+  const traer = async (ruta) => {
+    if (location.protocol === 'file:') { const foto = new Image(); foto.src = ruta; await foto.decode(); return foto; }
+    const r = await fetch(ruta);
+    if (!r.ok) throw new Error(`${r.status} ${ruta}`);
+    return r.blob();
+  };
+  const bajar = () => {
+    const mia = vuelta;
+    if (scrollY > 0 && resto.length) enCola.push(...resto.splice(0));
+    if (secciones.at(-1).getBoundingClientRect().bottom < 0) return; // ya pasó de largo
+    while (activas < A_LA_VEZ && enCola.length) {
+      const i = enCola.shift();
+      activas++;
+      traer(`${toma.carpeta}/${String(i).padStart(3, '0')}.webp`).then((foto) => {
+        if (mia !== vuelta) return;
+        fotos[i] = foto;
+        if (Math.abs(i - cuadroDe(aqui)) <= CERCA || !listas.size) despertar();
+      }).catch(() => {}).finally(() => { if (mia === vuelta) { activas--; bajar(); } });
+    }
+  };
+  /** Descomprime alrededor de c, primero lo más cercano, y suelta lo lejano. */
+  const preparar = (c) => {
+    const mia = vuelta;
+    for (const [i, b] of listas) if (Math.abs(i - c) > CERCA * 2 && i !== pintado) { b.close?.(); listas.delete(i); }
+    for (let d = 0; d <= CERCA; d++) for (const i of d ? [c + d, c - d] : [c]) {
+      if (!fotos[i] || listas.has(i)) continue;
+      listas.set(i, { close() {} }); // reservado mientras se descomprime
+      createImageBitmap(fotos[i]).then((b) => {
+        if (mia !== vuelta || !listas.has(i)) return b.close();
+        listas.set(i, b); despertar();
+      }).catch(() => listas.delete(i));
+    }
+  };
+  const masCercano = (c) => {
+    let mejor = null;
+    for (const [i, b] of listas) if (b.width && (mejor === null || Math.abs(i - c) < Math.abs(mejor - c))) mejor = i;
+    return mejor;
+  };
+  const pintar = (c) => {
+    const i = masCercano(c);
+    if (i === null || i === pintado) return;
+    const b = listas.get(i), [fx, fy] = toma.foco ?? [.5, .5], k = Math.max(ancho / b.width, alto / b.height), w = b.width * k, h = b.height * k;
+    lapiz.imageSmoothingQuality = 'high';
+    lapiz.drawImage(b, (ancho - w) * fx, (alto - h) * fy, w, h);
+    if (pintado === null) { raiz.classList.add('con-pelicula'); lienzo.dataset.lista = ''; }
+    pintado = i;
+  };
+  const ciclo = (ahora) => {
+    const dt = Math.min(.05, Math.max(0, (ahora - antes) / 1000)), m = meta();
+    antes = ahora;
+    aqui = quieta() ? m : aqui + (m - aqui) * (1 - Math.exp(-dt * 9));
+    if (Math.abs(m - aqui) < .0008) aqui = m;
+    const c = cuadroDe(aqui);
+    bajar(); preparar(c); pintar(c); alAvanzar?.(aqui);
+    id = aqui === m ? 0 : requestAnimationFrame(ciclo); // al llegar se detiene: quieta no gasta nada
+  };
+  const despertar = () => { if (!id) { antes = performance.now(); id = requestAnimationFrame(ciclo); } };
+  const medir = () => {
+    const caja = lienzo.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5);
+    ancho = lienzo.width = Math.max(1, Math.round(caja.width * d)); alto = lienzo.height = Math.max(1, Math.round(caja.height * d));
+    pintado = null; elegir(); pintar(cuadroDe(aqui)); despertar(); // se repinta ya: cambiar el tamaño borra el lienzo
+  };
+  const cambiar = () => { toma = undefined; medir(); };
+  const mide = new ResizeObserver(medir);
+  aqui = meta(); // al recargar a media página, empieza donde toca
+  mide.observe(lienzo);
+  addEventListener('scroll', despertar, { passive: true });
+  calma.addEventListener('change', cambiar);
+  return lienzo.pelicula = {
+    ir(p) { aqui = p; const c = cuadroDe(p); preparar(c); pintar(c); }, // para filmar o probar
+    lista: () => fotos.filter(Boolean).length,
+    destruir() {
+      cancelAnimationFrame(id); vuelta++; raiz.classList.remove('con-pelicula'); delete lienzo.dataset.lista; mide.disconnect(); listas?.forEach((b) => b.close());
+      removeEventListener('scroll', despertar); calma.removeEventListener('change', cambiar);
+    },
+  };
+}
+const velo = document.getElementById('velo'), alto = matchMedia('(max-aspect-ratio: 1/1)');
+const entre = (p, de, a, borde = .07) => Math.min(1, Math.max(0, (p - de) / borde + 1)) * Math.min(1, Math.max(0, (a - p) / borde + 1));
+// El texto se apaga al salir por arriba, donde el velo ya no lo respalda.
+const textos = [...document.querySelectorAll('section[data-de] .texto')], ultimo = textos.pop();
+const irse = () => { const c = textos.map((t) => t.getBoundingClientRect()); textos.forEach((t, i) => { t.style.opacity = Math.min(1, Math.max(0, (c[i].bottom / innerHeight - .32) / .24)); }); };
+crearPelicula({
+  alAvanzar(p) { velo.style.opacity = entre(p, .2, .66); irse(); textos[2].style.opacity *= Math.min(1, Math.max(0, (.68 - p) / .05)); ultimo.style.opacity = Math.min(1, Math.max(0, (p - .9) / .06)); },
+  lienzo: document.getElementById('pelicula'),
+  secciones: [...document.querySelectorAll('.guion section')],
+  tomas: [
+    { carpeta: 'pagina/mercado/v', total: 54, foco: [.5, .3], si: '(max-aspect-ratio: 1/1)' },
+    { carpeta: 'pagina/mercado/h', total: 84, foco: [.35, .5] },
+  ],
+});
+// Cocina: cada línea viaja de su papel a la tanda de su plato, y vuelve
+const papeles = document.getElementById('papeles'), tandas = document.getElementById('tandas'), lineas = [...document.querySelectorAll('.linea')], quieto = matchMedia('(prefers-reduced-motion: reduce)');
+lineas.forEach((l) => { l.casa = l.parentElement; });
+let viaje = 0;
+const ver = (cual) => {
+  const boton = document.querySelector(`[data-ver=${cual}]`); if (boton.getAttribute('aria-pressed') === 'true') return;
+  const antes = lineas.map((l) => l.getBoundingClientRect()), mia = ++viaje;
+  lineas.forEach((l) => l.getAnimations().forEach((a) => a.cancel()));
+  document.querySelectorAll('[data-ver]').forEach((b) => b.setAttribute('aria-pressed', b === boton));
+  papeles.hidden = cual !== 'papeles'; tandas.hidden = cual !== 'tandas';
+  lineas.forEach((l) => (cual === 'tandas' ? document.querySelector(`[data-t=${l.classList[1]}]`) : l.casa).append(l));
+  if (quieto.matches) return;
+  const ahora = lineas.map((l) => l.getBoundingClientRect());
+  lineas.forEach((l, i) => { l.style.position = 'relative'; l.style.zIndex = 2; l.animate([{ transform: `translate(${antes[i].left - ahora[i].left}px,${antes[i].top - ahora[i].top}px)` }, { transform: 'none' }], { duration: 620, delay: i * 35, easing: 'cubic-bezier(.3,.9,.3,1)', fill: 'backwards' }).finished.then(() => { if (mia === viaje) l.style.zIndex = ''; }, () => {}); });
+  (cual === 'tandas' ? tandas : papeles).querySelectorAll('article').forEach((t, i) => t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: i * 40, fill: 'backwards' }));
+};
+document.querySelectorAll('[data-ver]').forEach((b) => b.addEventListener('click', () => { visto.disconnect(); ver(b.dataset.ver); }));
+// Las fotos de los platos se piden al acercarse, para que ya estén cuando se junten las tandas
+const cerca = new IntersectionObserver(([e]) => { if (e.isIntersecting) { cerca.disconnect(); tandas.querySelectorAll('img').forEach((f) => { f.loading = 'eager'; }); } }, { rootMargin: '100% 0px' });
+cerca.observe(papeles);
+// La primera vez que se ve completa, los papeles se juntan solos
+const visto = new IntersectionObserver(([e]) => { if (e.isIntersecting) { visto.disconnect(); setTimeout(() => ver('tandas'), quieto.matches ? 0 : 1400); } }, { threshold: .55 });
+if (!quieto.matches) visto.observe(papeles);
+// Señal
+const corte = document.getElementById('corte'), estado = document.getElementById('estado');
+corte.addEventListener('click', () => {
+  const hay = corte.getAttribute('aria-checked') !== 'true'; corte.setAttribute('aria-checked', hay); document.getElementById('senal').classList.toggle('sin', !hay);
+  estado.textContent = hay ? 'Volvió la señal: el pedido que esperaba ya está en la cocina.' : 'Sin señal: el mozo sigue anotando y hay 1 pedido en cola.';
+});
+// Contacto
+const escribir = document.getElementById('escribir'), aviso = document.getElementById('aviso');
+if (CONTACTO.whatsapp) { escribir.href = `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(MENSAJE)}`; }
+else escribir.addEventListener('click', (e) => {
+  e.preventDefault(); aviso.hidden = false; aviso.innerHTML = '<p>El WhatsApp todavía no está conectado. Puedes copiar el mensaje y guardarlo:</p><button type="button">Copiar mensaje</button>';
+  aviso.querySelector('button').onclick = async (x) => { try { await navigator.clipboard.writeText(MENSAJE); x.target.textContent = 'Copiado'; } catch { x.target.textContent = MENSAJE; } };
+});
+</script>
+</body>
+</html>
